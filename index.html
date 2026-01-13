@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Famille Baba Moulaye Baldé</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root{
+      --vert-fonce:#0f5132; /* vert foncé (famille, paix, spiritualité) */
+      --vert-fonce-2:#0b3d25;
+      --dore:#c9a227;       /* doré (respect, héritage, noblesse) */
+      --blanc:#ffffff;      /* blanc (pureté, union) */
+      --gris:#f5f6f7;
+      --noir:#1a1a1a;
+    }
+
+    /* Arrière-plan avec motifs discrets + overlay flouté */
+    body{
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201,162,39,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(15,81,50,0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #0b3d25 0%, #0f5132 60%, #124e3a 100%);
+      color:#1f2a24;
+      min-height:100vh;
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1600&auto=format&fit=crop'); /* image symbolique (arbre/village/mosquée) */
+      background-size:cover;
+      background-position:center;
+      filter:blur(8px) opacity(0.18);
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        url('https://www.transparenttextures.com/patterns/arabesque.png'); /* motifs discrets */
+      opacity:0.25;
+      z-index:-1;
+    }
+
+    /* Carte élégante */
+    .card{
+      border:none;
+      border-radius:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      backdrop-filter: blur(4px);
+    }
+    .card-header{
+      background:linear-gradient(135deg, var(--vert-fonce) 0%, #146b45 100%);
+      color:var(--blanc);
+      border-top-left-radius:16px!important;
+      border-top-right-radius:16px!important;
+    }
+
+    /* Boutons dorés / verts */
+    .btn-dore{
+      background:linear-gradient(135deg, #b8921b 0%, var(--dore) 100%);
+      color:#1a1a1a;
+      border:none;
+    }
+    .btn-dore:hover{ filter:brightness(1.05); color:#000; }
+    .btn-vert{
+      background:linear-gradient(135deg, var(--vert-fonce) 0%, #146b45 100%);
+      color:#fff;
+      border:none;
+    }
+    .btn-vert:hover{ filter:brightness(1.08); color:#fff; }
+
+    /* Navbar */
+    .navbar{
+      background:rgba(15,81,50,0.85)!important;
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(201,162,39,0.25);
+    }
+    .navbar-brand{
+      color:var(--dore)!important;
+      font-weight:700;
+      letter-spacing:0.4px;
+    }
+    .nav-link{ color:#e9f5ef!important; }
+    .nav-link.active{ color:var(--dore)!important; }
+
+    /* Titres dorés */
+    .title-dore{
+      color:var(--dore);
+      font-weight:700;
+      letter-spacing:0.3px;
+    }
+
+    /* Inputs élégants */
+    .form-control, .form-select{
+      border-radius:12px;
+      border:1px solid rgba(15,81,50,0.25);
+      background-color:#ffffffee;
+    }
+    .form-control:focus{
+      border-color:var(--dore);
+      box-shadow:0 0 0 0.2rem rgba(201,162,39,0.25);
+    }
+
+    /* Badges / chips */
+    .chip{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(201,162,39,0.15);
+      color:#3b2e0a;
+      border:1px solid rgba(201,162,39,0.35);
+      font-size:0.85rem;
+    }
+
+    /* Sections */
+    section{ padding:32px 0; }
+    .section-header{
+      display:flex; align-items:center; gap:12px; margin-bottom:18px;
+    }
+    .section-header i{ color:var(--dore); font-size:1.4rem; }
+
+    /* Cartes membres */
+    .member-card .avatar{
+      width:100%; aspect-ratio:1/1; object-fit:cover;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    }
+    .member-card .card-body{ background:#ffffffee; border-radius:0 0 16px 16px; }
+
+    /* Table messages */
+    .table thead{ background:rgba(15,81,50,0.08); }
+    .table thead th{ color:#0f5132; }
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(201,162,39,0.25);
+      background:rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Animations légères */
+    .fade-soft{ animation:fadeSoft 0.45s ease; }
+    @keyframes fadeSoft{
+      from{ opacity:0; transform:translateY(6px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (visible après connexion) -->
+  <nav id="appNavbar" class="navbar navbar-expand-lg navbar-dark d-none">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-people-fill me-2"></i> Famille Baba Moulaye Baldé
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navContent" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" data-target="dashboard">Tableau de bord</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-target="members">Membres</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-target="messages">Messagerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-target="aumone">Aumône</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-target="gamou">Gamou</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-target="profile">Profil</a></li>
+          <li class="nav-item">
+            <button id="logoutBtn" class="btn btn-sm btn-dore ms-lg-3">
+              <i class="bi bi-box-arrow-right me-1"></i> Déconnexion
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- AUTH: Connexion / Inscription -->
+  <main id="authView" class="container py-5 fade-soft">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card">
+          <div class="card-header">
+            <div class="d-flex align-items-center justify-content-between">
+              <h4 class="mb-0"><i class="bi bi-shield-lock me-2"></i> Accès réservé aux membres</h4>
+              <span class="chip">Plateforme privée • Respect & discrétion</span>
+            </div>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-4">
+              <!-- Connexion -->
+              <div class="col-lg-5">
+                <h5 class="title-dore mb-3">Connexion</h5>
+                <form id="loginForm" class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label class="form-label">Nom d’utilisateur (email)</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="ex: prenom.nom@mail.com" required>
+                    <div class="invalid-feedback">Veuillez saisir un email valide.</div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required>
+                    <div class="invalid-feedback">Mot de passe requis.</div>
+                  </div>
+                  <button class="btn btn-vert w-100" type="submit">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Se connecter
+                  </button>
+                  <p class="text-muted mt-3 mb-0" style="font-size:0.9rem;">
+                    Nouveau membre ? Remplissez le formulaire d’inscription ci-contre.
+                  </p>
+                </form>
+              </div>
+
+              <!-- Inscription -->
+              <div class="col-lg-7">
+                <h5 class="title-dore mb-3">Inscription (obligatoire)</h5>
+                <form id="registerForm" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Nom complet</label>
+                      <input type="text" class="form-control" id="fullName" required>
+                      <div class="invalid-feedback">Nom complet requis.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Nom du père</label>
+                      <input type="text" class="form-control" id="fatherName" required>
+                      <div class="invalid-feedback">Nom du père requis.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Nom de la mère</label>
+                      <input type="text" class="form-control" id="motherName" required>
+                      <div class="invalid-feedback">Nom de la mère requis.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Date de naissance</label>
+                      <input type="date" class="form-control" id="birthDate" required>
+                      <div class="invalid-feedback">Date de naissance requise.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Lieu de naissance</label>
+                      <input type="text" class="form-control" id="birthPlace" required>
+                      <div class="invalid-feedback">Lieu de naissance requis.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Résidence actuelle</label>
+                      <input type="text" class="form-control" id="currentResidence" required>
+                      <div class="invalid-feedback">Résidence actuelle requise.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Email (identifiant)</label>
+                      <input type="email" class="form-control" id="regEmail" required>
+                      <div class="invalid-feedback">Email requis.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Mot de passe</label>
+                      <input type="password" class="form-control" id="regPassword" required>
+                      <div class="invalid-feedback">Mot de passe requis.</div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Photo personnelle (obligatoire)</label>
+                      <input type="file" class="form-control" id="photo" accept="image/*" required>
+                      <div class="invalid-feedback">Veuillez ajouter votre photo.</div>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 mt-3">
+                    <button class="btn btn-dore" type="submit">
+                      <i class="bi bi-person-plus me-1"></i> Créer mon compte
+                    </button>
+                    <span class="text-muted">Un compte personnel et une boîte de messages seront créés automatiquement.</span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row">
+              <div class="col">
+                <p class="mb-0">
+                  <span class="chip me-2">Objectifs</span>
+                  Renforcer les liens, partager les informations, s’entraider (aumône), communiquer, préserver l’histoire et les traditions (Gamou).
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- APP: Tableau de bord -->
+  <main id="appView" class="container py-4 d-none fade-soft">
+    <!-- Dashboard -->
+    <section id="dashboardSection">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0"><i class="bi bi-house-heart me-2"></i> Tableau de bord</h5>
+            </div>
+            <div class="card-body">
+              <h4 class="title-dore mb-2" id="welcomeTitle">Bienvenue</h4>
+              <p class="mb-3">
+                Heureux de vous retrouver sur la plateforme familiale privée <strong>Famille Baba Moulaye Baldé</strong>.
+                Explorez le menu pour accéder aux membres, à la messagerie, à l’aumône, au Gamou et à votre profil.
+              </p>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="section-header">
+                        <i class="bi bi-people"></i><h6 class="mb-0">Membres</h6>
+                      </div>
+                      <p class="mb-2">Galerie des membres inscrits, recherche par nom ou lieu.</p>
+                      <button class="btn btn-vert btn-sm" data-target="members">Accéder</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="section-header">
+                        <i class="bi bi-envelope"></i><h6 class="mb-0">Messagerie</h6>
+                      </div>
+                      <p class="mb-2">Envoyez et recevez des messages privés entre membres.</p>
+                      <button class="btn btn-vert btn-sm" data-target="messages">Accéder</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="section-header">
+                        <i class="bi bi-hand-thumbs-up"></i><h6 class="mb-0">Aumône</h6>
+                      </div>
+                      <p class="mb-2">Solidarité familiale—contribution pour les besoins urgents.</p>
+                      <button class="btn btn-vert btn-sm" data-target="aumone">Accéder</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-3 mt-1">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="section-header">
+                        <i class="bi bi-moon-stars"></i><h6 class="mb-0">Gamou de Baba Moulaye</h6>
+                      </div>
+                      <p class="mb-2">Dates, programmes, communiqués et photos pour préserver la mémoire.</p>
+                      <button class="btn btn-vert btn-sm" data-target="gamou">Accéder</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="section-header">
+                        <i class="bi bi-person-badge"></i><h6 class="mb-0">Profil personnel</h6>
+                      </div>
+                      <p class="mb-2">Consultez et mettez à jour vos informations et votre photo.</p>
+                      <button class="btn btn-vert btn-sm" data-target="profile">Accéder</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rappel identité visuelle -->
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h5 class="mb-0"><i class="bi bi-palette me-2"></i> Identité visuelle</h5>
+            </div>
+            <div class="card-body">
+              <ul class="list-unstyled mb-3">
+                <li class="mb-2"><span class="chip">Élégant • Traditionnel • Moderne</span></li>
+                <li class="mb-2"><strong>Couleurs:</strong> Vert foncé, Doré, Blanc</li>
+                <li class="mb-2"><strong>Arrière-plan:</strong> Motifs africains discrets, calligraphie islamique légère</li>
+                <li class="mb-2"><strong>Effets:</strong> Ombres, transparence, animations légères</li>
+              </ul>
+              <div class="rounded p-3" style="background:linear-gradient(90deg,var(--vert-fonce),#146b45); color:#fff;">
+                <small>Exemple de bandeau vert</small>
+              </div>
+              <div class="rounded p-3 mt-2" style="background:linear-gradient(90deg,#b8921b,var(--dore)); color:#1a1a1a;">
+                <small>Exemple de bandeau doré</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membres -->
+    <section id="membersSection" class="d-none">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-people me-2"></i> Membres de la famille</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label">Recherche par nom</label>
+              <input type="text" id="searchName" class="form-control" placeholder="Ex: Nelson Baldé">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Recherche par lieu</label>
+              <input type="text" id="searchPlace" class="form-control" placeholder="Ex: kolda">
+            </div>
+            <div class="col-md-4">
+              <button type="button" id="clearFilters" class="btn btn-dore mt-3 mt-md-0">
+                <i class="bi bi-x-circle me-1"></i> Réinitialiser
+              </button>
+            </div>
+          </div>
+
+          <hr>
+
+          <div id="membersGrid" class="row g-4">
+            <!-- Cartes membres générées dynamiquement -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Messagerie -->
+    <section id="messagesSection" class="d-none">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-envelope me-2"></i> Messagerie familiale privée</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h6 class="title-dore mb-2">Boîte de réception</h6>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th>De</th>
+                      <th>Objet</th>
+                      <th>Reçu</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="inboxTable">
+                    <!-- Messages reçus -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <h6 class="title-dore mb-2">Envoyer un message</h6>
+              <form id="sendMessageForm" class="needs-validation" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Destinataire</label>
+                  <select id="messageTo" class="form-select" required></select>
+                  <div class="invalid-feedback">Choisissez un destinataire.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Objet</label>
+                  <input type="text" id="messageSubject" class="form-control" required>
+                  <div class="invalid-feedback">Objet requis.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Message</label>
+                  <textarea id="messageBody" class="form-control" rows="5" required></textarea>
+                  <div class="invalid-feedback">Message requis.</div>
+                </div>
+                <button class="btn btn-vert" type="submit">
+                  <i class="bi bi-send me-1"></i> Envoyer
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aumône -->
+    <section id="aumoneSection" class="d-none">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-hand-thumbs-up me-2"></i> Aumône (Solidarité familiale)</h5>
+        </div>
+        <div class="card-body">
+          <p class="mb-3">
+            La solidarité est au cœur de notre famille. Les contributions permettent d’aider les personnes en difficulté,
+            les malades et de répondre aux besoins familiaux urgents.
+          </p>
+          <div class="alert alert-success d-flex align-items-center" role="alert">
+            <i class="bi bi-telephone-forward me-2"></i>
+            <div><strong>Numéro Aumône :</strong> 782875837</div>
+          </div>
+          <ul>
+            <li>Respecter la confidentialité et la dignité des bénéficiaires.</li>
+            <li>Privilégier les dons réguliers pour une aide durable.</li>
+            <li>Informer le comité familial en cas de besoin urgent.</li>
+          </ul>
+          <div class="mt-3">
+            <button class="btn btn-dore"><i class="bi bi-heart-fill me-1"></i> Je contribue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gamou -->
+    <section id="gamouSection" class="d-none">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-moon-stars me-2"></i> Gamou de Baba Moulaye</h5>
+        </div>
+        <div class="card-body">
+          <p class="mb-3">
+            Cette section rassemble les informations liées au Gamou de Baba Moulaye : dates, programmes, communiqués,
+            photos et annonces importantes—pour préserver la mémoire et les traditions familiales et religieuses.
+          </p>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h6 class="title-dore mb-2">Dates & Programme</h6>
+                  <ul class="mb-0">
+                    <li>Annonce des dates officielles</li>
+                    <li>Programme détaillé (prières, conférences, chants)</li>
+                    <li>Organisation logistique (accueil, repas, hébergement)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h6 class="title-dore mb-2">Communiqués & Photos</h6>
+                  <ul class="mb-0">
+                    <li>Communiqués du comité</li>
+                    <li>Galerie photo des éditions précédentes</li>
+                    <li>Appels à participation et annonces importantes</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3">
+  <button class="btn btn-vert" id="showPublishForm">
+    <i class="bi bi-plus-circle me-1"></i> Publier une information
+  </button>
+</div>
+
+<!-- Formulaire caché -->
+<div id="publishForm" class="card mt-3 d-none">
+  <div class="card-body">
+    <h6 class="title-dore mb-2">Nouvelle publication</h6>
+    <form id="gamouPublishForm" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Nom</label>
+        <input type="text" id="pubName" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Code personnel</label>
+        <input type="password" id="pubCode" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Message à publier</label>
+        <textarea id="pubMessage" class="form-control" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-dore">
+        <i class="bi bi-check-circle me-1"></i> Publier
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Zone d'affichage des publications -->
+<div id="gamouPublications" class="mt-4">
+  <h6 class="title-dore mb-2">Publications</h6>
+  <div id="pubList" class="list-group"></div>
+</div>
+
+        </div>
+      </div>
+    </section>
+    <!-- Profil -->
+    <section id="profileSection" class="d-none">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-person-badge me-2"></i> Profil personnel</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card h-100">
+                <div class="card-body text-center">
+                  <img id="profilePhoto" class="img-fluid rounded mb-3" alt="Photo de profil">
+                  <h6 id="profileName" class="mb-1"></h6>
+                  <p class="text-muted mb-2" id="profileResidence"></p>
+                  <button class="btn btn-dore btn-sm" id="updatePhotoBtn">
+                    <i class="bi bi-camera me-1"></i> Mettre à jour la photo
+                  </button>
+                  <input type="file" id="updatePhotoInput" accept="image/*" class="d-none">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h6 class="title-dore mb-2">Mes informations</h6>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Nom complet</label>
+                      <input type="text" id="profileFullName" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Email</label>
+                      <input type="email" id="profileEmail" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Nom du père</label>
+                      <input type="text" id="profileFather" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Nom de la mère</label>
+                      <input type="text" id="profileMother" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Date de naissance</label>
+                      <input type="text" id="profileBirthDate" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Lieu de naissance</label>
+                      <input type="text" id="profileBirthPlace" class="form-control" disabled>
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label">Résidence actuelle</label>
+                      <input type="text" id="profileCurrentResidence" class="form-control" disabled>
+                    </div>
+                  </div>
+
+                  <hr class="my-3">
+
+                  <h6 class="title-dore mb-2">Ma participation</h6>
+                  <ul class="mb-0">
+                    <li>Messages envoyés / reçus</li>
+                    <li>Présence aux événements (Gamou)</li>
+                    <li>Contributions (aumône)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-warning mt-3" role="alert">
+            <i class="bi bi-shield-check me-2"></i>
+            Accès réservé aux membres inscrits. Données familiales protégées. Respect et bonne conduite exigés.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-3 mt-4">
+    <div class="container d-flex justify-content-between align-items-center">
+      <small class="text-muted">© Famille Baba Moulaye Baldé — Tous droits réservés</small>
+      <small class="text-muted">DABO, Sénégal</small>
+      <small class="text-muted">NELSON le futur developpeur </small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- App JS (localStorage mock) -->
+  <script>
+    // Utilitaires
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    const STORAGE_KEYS = {
+      USERS: 'fbmb_users',
+      SESSION: 'fbmb_session',
+      MESSAGES: 'fbmb_messages'
+    };
+
+    const getUsers = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+    const setUsers = (users) => localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+
+    const getSession = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null');
+    const setSession = (user) => localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user));
+    const clearSession = () => localStorage.removeItem(STORAGE_KEYS.SESSION);
+
+    const getMessages = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.MESSAGES) || '[]');
+    const setMessages = (msgs) => localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(msgs));
+
+    // Navigation interne
+    function showSection(sectionId){
+      // Navbar active
+      $$('#appNavbar .nav-link').forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('data-target')===sectionId);
+      });
+      
+
+      function initMemberFilters(){
+  const nameInput = $('#searchName');
+  const placeInput = $('#searchPlace');
+  const clearBtn = $('#clearFilters');
+
+  if(!nameInput || !placeInput || !clearBtn) return;
+
+  // éviter les doubles listeners
+  nameInput.oninput = renderMembers;
+  placeInput.oninput = renderMembers;
+
+  clearBtn.onclick = () => {
+    nameInput.value = '';
+    placeInput.value = '';
+    renderMembers();
+  };
+}
+
+      // Sections
+      ['dashboardSection','membersSection','messagesSection','aumoneSection','gamouSection','profileSection']
+        .forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.toggle('d-none', id !== sectionId+'Section');
+        });
+      // Scroll top
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // Auth affichage
+    function updateView(){
+      const session = getSession();
+      if(session){
+        // Afficher app
+        $('#authView').classList.add('d-none');
+        $('#appView').classList.remove('d-none');
+        $('#appNavbar').classList.remove('d-none');
+        // Message de bienvenue
+        $('#welcomeTitle').textContent = `Bienvenue, ${session.fullName}`;
+        // Remplir profil
+        fillProfile(session);
+        // Remplir membres
+        renderMembers();
+        // Remplir destinataires
+        fillDestinataires();
+        // Remplir inbox
+        renderInbox();
+        // Aller au dashboard
+        showSection('dashboard');
+      }else{
+        // Afficher auth
+        $('#authView').classList.remove('d-none');
+        $('#appView').classList.add('d-none');
+        $('#appNavbar').classList.add('d-none');
+      }
+    }
+
+    // Inscription
+    $('#registerForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!e.target.checkValidity()){
+        e.stopPropagation();
+        e.target.classList.add('was-validated');
+        return;
+      }
+      const users = getUsers();
+      const email = $('#regEmail').value.trim().toLowerCase();
+      if(users.some(u=>u.email===email)){
+        alert('Un compte existe déjà avec cet email.');
+        return;
+      }
+      const photoFile = $('#photo').files[0];
+      if(!photoFile){
+        alert('La photo personnelle est obligatoire.');
+        return;
+      }
+      const photoData = await fileToDataURL(photoFile);
+
+      const newUser = {
+        id: crypto.randomUUID(),
+        fullName: $('#fullName').value.trim(),
+        fatherName: $('#fatherName').value.trim(),
+        motherName: $('#motherName').value.trim(),
+        birthDate: $('#birthDate').value,
+        birthPlace: $('#birthPlace').value.trim(),
+        currentResidence: $('#currentResidence').value.trim(),
+        email,
+        password: $('#regPassword').value, // démo (ne pas faire en production)
+        photo: photoData
+      };
+      users.push(newUser);
+      setUsers(users);
+      setSession(newUser);
+      // Créer boîte de messages vide si nécessaire
+      const msgs = getMessages();
+      setMessages(msgs);
+      // Reset forms
+      e.target.reset();
+      $('#loginForm').reset();
+      updateView();
+    });
+
+    // Connexion
+    $('#loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!e.target.checkValidity()){
+        e.stopPropagation();
+        e.target.classList.add('was-validated');
+        return;
+      }
+      const email = $('#loginEmail').value.trim().toLowerCase();
+      const password = $('#loginPassword').value;
+      const users = getUsers();
+      const user = users.find(u=>u.email===email && u.password===password);
+      if(!user){
+        alert('Identifiants incorrects.');
+        return;
+      }
+      setSession(user);
+      e.target.reset();
+      updateView();
+    });
+
+    // Déconnexion
+    $('#logoutBtn').addEventListener('click', ()=>{
+      clearSession();
+      updateView();
+    });
+
+    // Helpers
+    function fileToDataURL(file){
+      return new Promise((resolve,reject)=>{
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Profil
+    function fillProfile(user){
+      $('#profilePhoto').src = user.photo || '';
+      $('#profileName').textContent = user.fullName;
+      $('#profileResidence').textContent = user.currentResidence ? `Réside à ${user.currentResidence}` : '';
+      $('#profileFullName').value = user.fullName;
+      $('#profileEmail').value = user.email;
+      $('#profileFather').value = user.fatherName;
+      $('#profileMother').value = user.motherName;
+      $('#profileBirthDate').value = user.birthDate;
+      $('#profileBirthPlace').value = user.birthPlace;
+      $('#profileCurrentResidence').value = user.currentResidence;
+    }
+
+    // Mise à jour photo
+    $('#updatePhotoBtn').addEventListener('click', ()=> $('#updatePhotoInput').click());
+    $('#updatePhotoInput').addEventListener('change', async (e)=>{
+      const file = e.target.files[0];
+      if(!file) return;
+      const data = await fileToDataURL(file);
+      const session = getSession();
+      const users = getUsers();
+      const idx = users.findIndex(u=>u.id===session.id);
+      if(idx>=0){
+        users[idx].photo = data;
+        setUsers(users);
+        setSession(users[idx]);
+        fillProfile(users[idx]);
+        renderMembers();
+        alert('Photo mise à jour.');
+      }
+    });
+
+    // Membres
+    function renderMembers(){
+      const users = getUsers();
+      const grid = $('#membersGrid');
+      grid.innerHTML = '';
+      const nameFilter = $('#searchName').value.trim().toLowerCase();
+      const placeFilter = $('#searchPlace').value.trim().toLowerCase();
+
+      users
+        .filter(u=>{
+          const okName = !nameFilter || u.fullName.toLowerCase().includes(nameFilter);
+          const okPlace = !placeFilter || (u.birthPlace && u.birthPlace.toLowerCase().includes(placeFilter)) || (u.currentResidence && u.currentResidence.toLowerCase().includes(placeFilter));
+          return okName && okPlace;
+        })
+        .forEach(u=>{
+          const col = document.createElement('div');
+          col.className = 'col-sm-6 col-md-4 col-lg-3';
+          col.innerHTML = `
+            <div class="card member-card h-100">
+              <img class="avatar" src="${u.photo || ''}" alt="${u.fullName}">
+              <div class="card-body">
+                <h6 class="mb-1">${u.fullName}</h6>
+                <p class="text-muted mb-2" style="font-size:0.9rem;">
+                  Père: ${u.fatherName || '-'} • Mère: ${u.motherName || '-'}
+                </p>
+                <p class="mb-2" style="font-size:0.9rem;">
+                  Né(e): ${u.birthDate || '-'} à ${u.birthPlace || '-'}
+                </p>
+                <p class="mb-3" style="font-size:0.9rem;">
+                  Résidence: ${u.currentResidence || '-'}
+                </p>
+                <button class="btn btn-vert btn-sm" data-message-to="${u.id}">
+                  <i class="bi bi-chat-dots me-1"></i> Envoyer un message
+                </button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(col);
+        });
+
+      // Boutons "Envoyer un message" sous chaque profil
+      $$('#membersGrid [data-message-to]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const toId = btn.getAttribute('data-message-to');
+          showSection('messages');
+          $('#messageTo').value = toId;
+          $('#messageSubject').focus();
+        });
+      });
+    }
+
+    // Filtres membres
+    $('#searchName').addEventListener('input', renderMembers);
+    $('#searchPlace').addEventListener('input', renderMembers);
+
+    $('#clearFilters').addEventListener('click', ()=>{
+      $('#searchName').value = '';
+      $('#searchPlace').value = '';
+      renderMembers();
+    });
+
+    // Destinataires (messagerie)
+    function fillDestinataires(){
+      const users = getUsers();
+      const session = getSession();
+      const select = $('#messageTo');
+      select.innerHTML = '';
+      users
+        .filter(u=>u.id!==session.id)
+        .forEach(u=>{
+          const opt = document.createElement('option');
+          opt.value = u.id;
+          opt.textContent = u.fullName;
+          select.appendChild(opt);
+        });
+    }
+
+    // Envoi message
+    $('#sendMessageForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!e.target.checkValidity()){
+        e.stopPropagation();
+        e.target.classList.add('was-validated');
+        return;
+      }
+      const session = getSession();
+      const toId = $('#messageTo').value;
+      const subject = $('#messageSubject').value.trim();
+      const body = $('#messageBody').value.trim();
+      const msgs = getMessages();
+      msgs.push({
+        id: crypto.randomUUID(),
+        from: session.id,
+        to: toId,
+        subject,
+        body,
+        date: new Date().toISOString(),
+        read: false
+      });
+      setMessages(msgs);
+      e.target.reset();
+      renderInbox();
+      alert('Message envoyé.');
+    });
+
+    // Inbox
+    function renderInbox(){
+      const session = getSession();
+      const msgs = getMessages().filter(m=>m.to===session.id);
+      const users = getUsers();
+      const tbody = $('#inboxTable');
+      tbody.innerHTML = '';
+      msgs
+        .sort((a,b)=> new Date(b.date) - new Date(a.date))
+        .forEach(m=>{
+          const fromUser = users.find(u=>u.id===m.from);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${fromUser ? fromUser.fullName : '—'}</td>
+            <td>${m.subject}</td>
+            <td>${new Date(m.date).toLocaleString()}</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-vert" data-read="${m.id}">
+                <i class="bi bi-eye me-1"></i> Lire
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+      // Lecture
+      $$('#inboxTable [data-read]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.getAttribute('data-read');
+          const msgs = getMessages();
+          const msg = msgs.find(x=>x.id===id);
+          if(msg){
+            msg.read = true;
+            setMessages(msgs);
+            const fromUser = getUsers().find(u=>u.id===msg.from);
+            alert(`De: ${fromUser ? fromUser.fullName : '—'}\nObjet: ${msg.subject}\n\n${msg.body}`);
+            renderInbox();
+          }
+        });
+      });
+    }
+
+    // Navbar navigation
+    $$('#appNavbar .nav-link, #dashboardSection button[data-target]').forEach(link=>{
+      link.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const target = link.getAttribute('data-target');
+        if(target) showSection(target);
+      });
+    });
+
+    // Initialisation
+    updateView();
+
+    
+    // Gamou publication
+$('#showPublishForm').addEventListener('click', ()=>{
+  $('#publishForm').classList.toggle('d-none');
+});
+
+// Soumission du formulaire
+$('#gamouPublishForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const name = $('#pubName').value.trim().toLowerCase();
+  const code = $('#pubCode').value.trim();
+  const message = $('#pubMessage').value.trim();
+
+  if(name === 'nelson' && code === 'baba2026'){
+    // Sauvegarde en localStorage
+    const pubs = JSON.parse(localStorage.getItem('fbmb_gamou_pubs') || '[]');
+    pubs.push({author:name, text:message, date:new Date().toLocaleString()});
+    localStorage.setItem('fbmb_gamou_pubs', JSON.stringify(pubs));
+    $('#gamouPublishForm').reset();
+    $('#publishForm').classList.add('d-none');
+    renderPublications();
+    alert('Publication ajoutée avec succès ✅');
+  }else{
+    alert("T'es pas autorisé à publier ❌");
+  }
+});
+
+// Affichage des publications
+function renderPublications(){
+  const pubs = JSON.parse(localStorage.getItem('fbmb_gamou_pubs') || '[]');
+  const list = $('#pubList');
+  list.innerHTML = '';
+  pubs.forEach(p=>{
+    const item = document.createElement('div');
+    item.className = 'list-group-item';
+    item.innerHTML = `<strong>${p.author}</strong> (${p.date})<br>${p.text}`;
+    list.appendChild(item);
+  });
+}
+
+// Charger publications au démarrage
+renderPublications();
+
+  </script>
+</body>
+</html>
